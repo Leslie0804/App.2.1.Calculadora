@@ -15,8 +15,22 @@ namespace App._2._1.Calculadora
 
         public double PedirNumero(string mensaje)
         {
-            Console.Write(mensaje);
-            return Convert.ToDouble(Console.ReadLine());
+            double numero;
+            bool esValido = false;
+            do
+            {
+                Console.Write(mensaje);
+                string entrada = Console.ReadLine();
+                if (double.TryParse(entrada, out numero))
+                {
+                    esValido = true;
+                }
+                else
+                {
+                    MostrarError("Entrada no válida. Por favor, ingrese un número.");
+                }
+            } while (!esValido);
+            return numero;
         }
 
         public void MostrarMenu()
@@ -37,7 +51,12 @@ namespace App._2._1.Calculadora
 
         public int LeerOpcion()
         {
-            return int.Parse(Console.ReadLine());
+            int opcion;
+            if (int.TryParse(Console.ReadLine(), out opcion))
+            {
+                return opcion;
+            }
+            return -1; // Retorna un valor inválido si no se puede parsear
         }
 
         public void MostrarResultado(double num1, double num2, double resultado, string operador)
@@ -62,6 +81,13 @@ namespace App._2._1.Calculadora
         public void MostrarOpcionInvalida()
         {
             Console.WriteLine("Opción no válida. Por favor, seleccione una opción del 1 al 5.");
+        }
+
+        public void MostrarPausa()
+        {
+            Console.WriteLine("Presione cualquier tecla para continuar...");
+            Console.ReadKey();
+            Console.Clear();
         }
     }
 }

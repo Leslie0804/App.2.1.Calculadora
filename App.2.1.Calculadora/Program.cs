@@ -33,17 +33,20 @@ namespace App._2._1.Calculadora
                         result = calculadora.Sumar(num1, num2);
                         operador = "+";
                         interfaz.MostrarResultado(num1, num2, result, operador);
-                        return;
+                        interfaz.MostrarPausa();
+                        break;
                     case 2:
                         result = calculadora.Restar(num1, num2);
                         operador = "-";
                         interfaz.MostrarResultado(num1, num2, result, operador);
-                        return;
+                        interfaz.MostrarPausa();
+                        break;
                     case 3:
                         result = calculadora.Multiplicar(num1, num2);
                         operador = "*";
                         interfaz.MostrarResultado(num1, num2, result, operador);
-                        return;
+                        interfaz.MostrarPausa();
+                        break;
                     case 4:
                         try
                         {
@@ -55,13 +58,15 @@ namespace App._2._1.Calculadora
                         {
                             interfaz.MostrarError("División por cero no permitida.");
                         }
-                        return;
+                        interfaz.MostrarPausa();
+                        break;
                     case 5:
                         interfaz.MostrarDespedida();
                         return;
                     default:
                         interfaz.MostrarOpcionInvalida();
-                        return;
+                        interfaz.MostrarPausa();
+                        break;
                 }
             } while (opción != 5);
         }
